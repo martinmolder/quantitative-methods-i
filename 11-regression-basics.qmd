@@ -224,11 +224,11 @@ Is that a good model? What would you need to know to answer, and is there a numb
 ::: {.reporting}
 **How to write it up.**
 
-> Trust in institutions was strongly associated with evaluations of Swedish democracy (b = `r fmt(coef(model4)[2])`, SE = `r fmt(coef(summary(model4))[2, 2])`, *p* < .001): a one-unit increase in the trust score corresponded to a `r fmt(coef(model4)[2])`-point higher rating on the 0-10 scale. Voting for the right-wing bloc was associated with a `r fmt(abs(coef(model4)[3]))`-point lower rating (*p* = `r fmt(coef(summary(model4))[3, 4], 3)`) once trust was accounted for. The model explained `r fmt(100 * summary(model4)$adj.r.squared, 1)`% of the variance (adjusted R², *n* = `r nobs(model4)`).
+> Trust in institutions was strongly associated with evaluations of Swedish democracy (β = `r fmt(coef(model4)[2])`, SE = `r fmt(coef(summary(model4))[2, 2])`, *p* < .001): a one-unit increase in the trust score corresponded to a `r fmt(coef(model4)[2])`-point higher rating on the 0-10 scale. Voting for the right-wing bloc was associated with a `r fmt(abs(coef(model4)[3]))`-point lower rating (*p* = `r fmt(coef(summary(model4))[3, 4], 3)`) once trust was accounted for. The model explained `r fmt(100 * summary(model4)$adj.r.squared, 1)`% of the variance (adjusted R², *n* = `r nobs(model4)`).
 
 Give the coefficient, its standard error, the p-value, and — most importantly — **what a one-unit change means in the units of the data**. Mistakes to avoid:
 
-- **Reporting coefficients without saying what one unit is.** "b = 1.04" is meaningless until the reader knows the scale.
+- **Reporting coefficients without saying what one unit is.** "β = 1.04" is meaningless until the reader knows the scale.
 - **Reporting only stars.** Give the estimate and its uncertainty.
 - **Causal verbs.** "Increases", "leads to", "drives" all claim more than a regression can support. Use "is associated with".
 - **Interpreting the intercept when zero is not a real value** of the predictors.
