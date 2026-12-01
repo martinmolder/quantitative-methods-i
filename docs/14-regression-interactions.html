@@ -558,7 +558,7 @@ Figure&nbsp;14.2
 <section id="a-squared-term" class="level3" data-number="14.2.2">
 <h3 data-number="14.2.2" class="anchored" data-anchor-id="a-squared-term"><span class="header-section-number">14.2.2</span> A squared term</h3>
 <p>To let the line bend, add the <strong>square</strong> of the predictor as a second predictor. The model can then bend once: up and then down, or down and then up. This is called a <strong>quadratic</strong> model.</p>
-<p><span class="math display">\[\text{rating} = b_0 + b_1 \times \text{left-right} + b_2 \times \text{left-right}^2\]</span></p>
+<p><span class="math display">\[\text{rating} = \beta_0 + \beta_1 \times \text{left-right} + \beta_2 \times \text{left-right}^2\]</span></p>
 <div class="cell">
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb12"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb12-1"><a href="#cb12-1" aria-hidden="true" tabindex="-1"></a>quadratic <span class="ot">&lt;-</span> <span class="fu">lm</span>(like_l <span class="sc">~</span> lr_self <span class="sc">+</span> <span class="fu">I</span>(lr_self<span class="sc">^</span><span class="dv">2</span>), <span class="at">data =</span> swe)</span>
 <span id="cb12-2"><a href="#cb12-2" aria-hidden="true" tabindex="-1"></a></span>
@@ -677,11 +677,11 @@ Figure&nbsp;14.3
 <p><strong>How to write it up.</strong></p>
 <p>An interaction:</p>
 <blockquote class="blockquote">
-<p>The association between trust and evaluations of democracy differed by bloc (b = 0.21, SE = 0.07, <em>p</em> = 0.003). Among left-bloc voters a one-unit increase in the trust score corresponded to a 0.95-point higher rating; among right-bloc voters, 1.17 points (Figure 1).</p>
+<p>The association between trust and evaluations of democracy differed by bloc (β = 0.21, SE = 0.07, <em>p</em> = 0.003). Among left-bloc voters a one-unit increase in the trust score corresponded to a 0.95-point higher rating; among right-bloc voters, 1.17 points (Figure 1).</p>
 </blockquote>
 <p>A curve:</p>
 <blockquote class="blockquote">
-<p>The rating of the Liberals was modelled as a quadratic function of left-right self-placement, since people are expected to like parties that are close to them. The squared term was negative and significant (b = -0.072, SE = 0.006, <em>p</em> &lt; .001): the rating rose from the left, peaked at about 7.1 on the 0-10 scale and fell towards the right (Figure 3; adjusted R² = 0.16, <em>n</em> = 2290).</p>
+<p>The rating of the Liberals was modelled as a quadratic function of left-right self-placement, since people are expected to like parties that are close to them. The squared term was negative and significant (β = -0.072, SE = 0.006, <em>p</em> &lt; .001): the rating rose from the left, peaked at about 7.1 on the 0-10 scale and fell towards the right (Figure 3; adjusted R² = 0.16, <em>n</em> = 2290).</p>
 </blockquote>
 <p>Mistakes to avoid:</p>
 <ul>

@@ -177,7 +177,7 @@ The ratings rise until about 6, stay there until 8, and then fall. People at 10 
 
 To let the line bend, add the **square** of the predictor as a second predictor. The model can then bend once: up and then down, or down and then up. This is called a **quadratic** model.
 
-$$\text{rating} = b_0 + b_1 \times \text{left-right} + b_2 \times \text{left-right}^2$$
+$$\text{rating} = \beta_0 + \beta_1 \times \text{left-right} + \beta_2 \times \text{left-right}^2$$
 
 ```{r}
 quadratic <- lm(like_l ~ lr_self + I(lr_self^2), data = swe)
@@ -270,11 +270,11 @@ If people like parties that are close to them, why should the two look so differ
 
 An interaction:
 
-> The association between trust and evaluations of democracy differed by bloc (b = `r fmt(coef(model_int)[4])`, SE = `r fmt(coef(summary(model_int))[4, 2])`, *p* = `r fmt(coef(summary(model_int))[4, 4], 3)`). Among left-bloc voters a one-unit increase in the trust score corresponded to a `r fmt(coef(model_int)[2])`-point higher rating; among right-bloc voters, `r fmt(coef(model_int)[2] + coef(model_int)[4])` points (Figure 1).
+> The association between trust and evaluations of democracy differed by bloc (β = `r fmt(coef(model_int)[4])`, SE = `r fmt(coef(summary(model_int))[4, 2])`, *p* = `r fmt(coef(summary(model_int))[4, 4], 3)`). Among left-bloc voters a one-unit increase in the trust score corresponded to a `r fmt(coef(model_int)[2])`-point higher rating; among right-bloc voters, `r fmt(coef(model_int)[2] + coef(model_int)[4])` points (Figure 1).
 
 A curve:
 
-> The rating of the Liberals was modelled as a quadratic function of left-right self-placement, since people are expected to like parties that are close to them. The squared term was negative and significant (b = `r fmt(coef(quadratic)[3], 3)`, SE = `r fmt(coef(summary(quadratic))[3, 2], 3)`, *p* < .001): the rating rose from the left, peaked at about `r fmt(-coef(quadratic)[2] / (2 * coef(quadratic)[3]), 1)` on the 0-10 scale and fell towards the right (Figure 3; adjusted R² = `r fmt(summary(quadratic)$adj.r.squared, 2)`, *n* = `r nobs(quadratic)`).
+> The rating of the Liberals was modelled as a quadratic function of left-right self-placement, since people are expected to like parties that are close to them. The squared term was negative and significant (β = `r fmt(coef(quadratic)[3], 3)`, SE = `r fmt(coef(summary(quadratic))[3, 2], 3)`, *p* < .001): the rating rose from the left, peaked at about `r fmt(-coef(quadratic)[2] / (2 * coef(quadratic)[3]), 1)` on the 0-10 scale and fell towards the right (Figure 3; adjusted R² = `r fmt(summary(quadratic)$adj.r.squared, 2)`, *n* = `r nobs(quadratic)`).
 
 Mistakes to avoid:
 
