@@ -651,22 +651,12 @@ Figure&nbsp;14.3
 </div>
 </div>
 <p>From 1 to 2 the predicted rating rises by 0.803. From 6 to 7 it barely moves (0.081). From 9 to 10 it <strong>falls</strong> by 0.352.</p>
-<p><strong>The turning point says where it stops rising.</strong> It is minus the first coefficient divided by twice the second.</p>
-<div class="cell">
-<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb17"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb17-1"><a href="#cb17-1" aria-hidden="true" tabindex="-1"></a>b <span class="ot">&lt;-</span> <span class="fu">coef</span>(quadratic)</span>
-<span id="cb17-2"><a href="#cb17-2" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb17-3"><a href="#cb17-3" aria-hidden="true" tabindex="-1"></a><span class="sc">-</span>b[<span class="dv">2</span>] <span class="sc">/</span> (<span class="dv">2</span> <span class="sc">*</span> b[<span class="dv">3</span>])</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
-<div class="cell-output cell-output-stdout">
-<pre><code>##  lr_self 
-## 7.059006</code></pre>
-</div>
-</div>
-<p>7.1, not far from where respondents place the party. That is what proximity would lead us to expect.</p>
+<p>So the curve rises steeply on the left, flattens out around 7 and then falls, and it is flattest close to where respondents place the party. That is what proximity would lead us to expect.</p>
 </section>
 <section id="what-to-check" class="level3" data-number="14.2.4">
 <h3 data-number="14.2.4" class="anchored" data-anchor-id="what-to-check"><span class="header-section-number">14.2.4</span> What to check</h3>
-<p><strong>Is the turning point inside the data?</strong> A quadratic always turns round somewhere, whether or not the world does. If the turning point lies outside the data, or only a handful of cases lie beyond it, the bend downwards is how a quadratic is built and not a finding. Here about 25% of the respondents are beyond it, and their means do fall.</p>
-<p><strong>Is the curve close to the data?</strong> A quadratic is symmetric around its turning point, and the world need not be. Here the prediction for people at 10 is 4.89, but their actual mean is 4.17. The curve gets the shape right, not every point on it.</p>
+<p><strong>Is the bend inside the data?</strong> A quadratic always turns round somewhere, whether or not the world does. If it turns outside the data, or only a handful of cases lie beyond the bend, the fall is how a quadratic is built and not a finding. Here about 25% of the respondents are to the right of 7, and their means do fall.</p>
+<p><strong>Is the curve close to the data?</strong> A quadratic is symmetric around its peak, and the world need not be. Here the prediction for people at 10 is 4.89, but their actual mean is 4.17. The curve gets the shape right, not every point on it.</p>
 <p><strong>Do not go beyond the data.</strong> Carried far enough, a quadratic predicts things that cannot exist, exactly like a straight line.</p>
 <p><strong>Have a reason for the curve.</strong> We had one: people like parties that are close to them. Adding squared terms to see what becomes significant is hunting, just as it is with interactions.</p>
 <div class="discussion">
@@ -681,7 +671,7 @@ Figure&nbsp;14.3
 </blockquote>
 <p>A curve:</p>
 <blockquote class="blockquote">
-<p>The rating of the Liberals was modelled as a quadratic function of left-right self-placement, since people are expected to like parties that are close to them. The squared term was negative and significant (β = -0.072, SE = 0.006, <em>p</em> &lt; .001): the rating rose from the left, peaked at about 7.1 on the 0-10 scale and fell towards the right (Figure 3; adjusted R² = 0.16, <em>n</em> = 2290).</p>
+<p>The rating of the Liberals was modelled as a quadratic function of left-right self-placement, since people are expected to like parties that are close to them. The squared term was negative and significant (β = -0.072, SE = 0.006, <em>p</em> &lt; .001): the rating rose from the left, peaked at about 7 on the 0-10 scale and fell towards the right (Figure 3; adjusted R² = 0.16, <em>n</em> = 2290).</p>
 </blockquote>
 <p>Mistakes to avoid:</p>
 <ul>
@@ -691,7 +681,7 @@ Figure&nbsp;14.3
 <li><strong>Fishing for interactions.</strong> Test the ones you predicted.</li>
 <li><strong>Adding a squared term only because it raises R².</strong> The shape should follow from what the variables are.</li>
 <li><strong>Reading the two coefficients of a quadratic separately.</strong> Give predicted values, or a plot.</li>
-<li><strong>Not checking where the turning point is.</strong> It may lie outside the data, or rest on a handful of cases.</li>
+<li><strong>Not checking where the curve bends.</strong> The bend may lie outside the data, or rest on a handful of cases.</li>
 <li><strong>Extrapolating a quadratic</strong>, which always turns round in the end.</li>
 </ul>
 </div>

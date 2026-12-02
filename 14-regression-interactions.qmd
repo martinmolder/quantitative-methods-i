@@ -239,21 +239,13 @@ round(steps, 3)
 
 From 1 to 2 the predicted rating rises by `r fmt(diff(predict(quadratic, data.frame(lr_self = 1:2))), 3)`. From 6 to 7 it barely moves (`r fmt(diff(predict(quadratic, data.frame(lr_self = 6:7))), 3)`). From 9 to 10 it **falls** by `r fmt(abs(diff(predict(quadratic, data.frame(lr_self = 9:10)))), 3)`.
 
-**The turning point says where it stops rising.** It is minus the first coefficient divided by twice the second.
-
-```{r}
-b <- coef(quadratic)
-
--b[2] / (2 * b[3])
-```
-
-`r fmt(-coef(quadratic)[2] / (2 * coef(quadratic)[3]), 1)`, not far from where respondents place the party. That is what proximity would lead us to expect.
+So the curve rises steeply on the left, flattens out around 7 and then falls, and it is flattest close to where respondents place the party. That is what proximity would lead us to expect.
 
 ### What to check
 
-**Is the turning point inside the data?** A quadratic always turns round somewhere, whether or not the world does. If the turning point lies outside the data, or only a handful of cases lie beyond it, the bend downwards is how a quadratic is built and not a finding. Here about `r fmt(100 * mean(swe$lr_self[!is.na(swe$like_l) & !is.na(swe$lr_self)] > -coef(quadratic)[2] / (2 * coef(quadratic)[3])), 0)`% of the respondents are beyond it, and their means do fall.
+**Is the bend inside the data?** A quadratic always turns round somewhere, whether or not the world does. If it turns outside the data, or only a handful of cases lie beyond the bend, the fall is how a quadratic is built and not a finding. Here about `r fmt(100 * mean(swe$lr_self[!is.na(swe$like_l) & !is.na(swe$lr_self)] > 7), 0)`% of the respondents are to the right of 7, and their means do fall.
 
-**Is the curve close to the data?** A quadratic is symmetric around its turning point, and the world need not be. Here the prediction for people at 10 is `r fmt(predict(quadratic, data.frame(lr_self = 10)))`, but their actual mean is `r fmt(mean(swe$like_l[which(swe$lr_self == 10)], na.rm = TRUE))`. The curve gets the shape right, not every point on it.
+**Is the curve close to the data?** A quadratic is symmetric around its peak, and the world need not be. Here the prediction for people at 10 is `r fmt(predict(quadratic, data.frame(lr_self = 10)))`, but their actual mean is `r fmt(mean(swe$like_l[which(swe$lr_self == 10)], na.rm = TRUE))`. The curve gets the shape right, not every point on it.
 
 **Do not go beyond the data.** Carried far enough, a quadratic predicts things that cannot exist, exactly like a straight line.
 
@@ -274,7 +266,7 @@ An interaction:
 
 A curve:
 
-> The rating of the Liberals was modelled as a quadratic function of left-right self-placement, since people are expected to like parties that are close to them. The squared term was negative and significant (β = `r fmt(coef(quadratic)[3], 3)`, SE = `r fmt(coef(summary(quadratic))[3, 2], 3)`, *p* < .001): the rating rose from the left, peaked at about `r fmt(-coef(quadratic)[2] / (2 * coef(quadratic)[3]), 1)` on the 0-10 scale and fell towards the right (Figure 3; adjusted R² = `r fmt(summary(quadratic)$adj.r.squared, 2)`, *n* = `r nobs(quadratic)`).
+> The rating of the Liberals was modelled as a quadratic function of left-right self-placement, since people are expected to like parties that are close to them. The squared term was negative and significant (β = `r fmt(coef(quadratic)[3], 3)`, SE = `r fmt(coef(summary(quadratic))[3, 2], 3)`, *p* < .001): the rating rose from the left, peaked at about 7 on the 0-10 scale and fell towards the right (Figure 3; adjusted R² = `r fmt(summary(quadratic)$adj.r.squared, 2)`, *n* = `r nobs(quadratic)`).
 
 Mistakes to avoid:
 
@@ -284,7 +276,7 @@ Mistakes to avoid:
 - **Fishing for interactions.** Test the ones you predicted.
 - **Adding a squared term only because it raises R².** The shape should follow from what the variables are.
 - **Reading the two coefficients of a quadratic separately.** Give predicted values, or a plot.
-- **Not checking where the turning point is.** It may lie outside the data, or rest on a handful of cases.
+- **Not checking where the curve bends.** The bend may lie outside the data, or rest on a handful of cases.
 - **Extrapolating a quadratic**, which always turns round in the end.
 :::
 

@@ -164,26 +164,11 @@
 - Class: text
   Output: From 5.246 to 4.894, a fall of 0.352.
 
-- Class: text
-  Output: The turning point is where the curve stops rising. It is minus the first coefficient divided by twice the second.
-
-- Class: cmd_question
-  Output: Save the coefficients. Type b <- coef(quadratic).
-  CorrectAnswer: b <- coef(quadratic)
-  AnswerTests: omnitest(correctExpr='b <- coef(quadratic)')
-  Hint: Type b <- coef(quadratic).
-
-- Class: cmd_question
-  Output: Now work it out. Type -b[2] / (2 * b[3]).
-  CorrectAnswer: -b[2] / (2 * b[3])
-  AnswerTests: omnitest(correctExpr='-b[2] / (2 * b[3])')
-  Hint: Type -b[2] / (2 * b[3]).
-
 - Class: mult_question
-  Output: 7.06, not far from where respondents place the party. About a quarter of the respondents are to the right of it. Why does that matter?
-  CorrectAnswer: A quadratic always turns round somewhere, so the fall is only a finding if there are enough cases beyond the turning point.
-  AnswerChoices: A quadratic always turns round somewhere, so the fall is only a finding if there are enough cases beyond the turning point.; The turning point has to be in the middle of the scale.; Without them the model could not be fitted.
-  AnswerTests: omnitest(correctVal='A quadratic always turns round somewhere, so the fall is only a finding if there are enough cases beyond the turning point.')
+  Output: So the curve rises steeply on the left, flattens out around 7 and then falls - close to where respondents place the party. About a quarter of the respondents are to the right of 7. Why does that matter?
+  CorrectAnswer: A quadratic always turns round somewhere, so the fall is only a finding if there are enough cases beyond the bend.
+  AnswerChoices: A quadratic always turns round somewhere, so the fall is only a finding if there are enough cases beyond the bend.; The bend has to be in the middle of the scale.; Without them the model could not be fitted.
+  AnswerTests: omnitest(correctVal='A quadratic always turns round somewhere, so the fall is only a finding if there are enough cases beyond the bend.')
   Hint: What would you think of the downturn if only two respondents were to the right of 7?
 
 - Class: text
