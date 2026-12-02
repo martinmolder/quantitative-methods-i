@@ -239,6 +239,26 @@ round(steps, 3)
 
 From 1 to 2 the predicted rating rises by `r fmt(diff(predict(quadratic, data.frame(lr_self = 1:2))), 3)`. From 6 to 7 it barely moves (`r fmt(diff(predict(quadratic, data.frame(lr_self = 6:7))), 3)`). From 9 to 10 it **falls** by `r fmt(abs(diff(predict(quadratic, data.frame(lr_self = 9:10)))), 3)`.
 
+**A plot gives the whole curve.** `predict_response()` from session 12 works here too. Name only `lr_self` in `terms`: the function squares each value itself before it predicts.
+
+```{r}
+#| label: fig-quadratic
+#| fig-height: 3.4
+curve_predictions <- predict_response(
+  quadratic,
+  terms = "lr_self [0:10 by=0.5]"
+)
+
+plot(curve_predictions) +
+  coord_cartesian(ylim = c(0, 10)) +
+  labs(
+    x = "Left-right self-placement (0 = left, 10 = right)",
+    y = "Predicted rating of the Liberals",
+    title = NULL
+  ) +
+  theme_bw()
+```
+
 So the curve rises steeply on the left, flattens out around 7 and then falls, and it is flattest close to where respondents place the party. That is what proximity would lead us to expect.
 
 ### What to check

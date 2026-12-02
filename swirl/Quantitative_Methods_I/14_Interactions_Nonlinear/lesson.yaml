@@ -164,8 +164,23 @@
 - Class: text
   Output: From 5.246 to 4.894, a fall of 0.352.
 
+- Class: text
+  Output: Two steps are not the whole curve. A plot is better, and predict_response() works for a quadratic just as it did for the interaction. Name only lr_self in terms - the function squares each value itself before it predicts.
+
+- Class: cmd_question
+  Output: Compute predicted values across the whole scale. Type curve_predictions <- predict_response(quadratic, terms = "lr_self [0:10 by=0.5]").
+  CorrectAnswer: curve_predictions <- predict_response(quadratic, terms = "lr_self [0:10 by=0.5]")
+  AnswerTests: any_of_exprs('curve_predictions <- predict_response(quadratic, terms = "lr_self [0:10 by=0.5]")', 'curve_predictions <- predict_response(quadratic, terms="lr_self [0:10 by=0.5]")')
+  Hint: Type curve_predictions <- predict_response(quadratic, terms = "lr_self [0:10 by=0.5]").
+
+- Class: cmd_question
+  Output: Plot them with plot(curve_predictions).
+  CorrectAnswer: plot(curve_predictions)
+  AnswerTests: omnitest(correctExpr='plot(curve_predictions)')
+  Hint: Type plot(curve_predictions).
+
 - Class: mult_question
-  Output: So the curve rises steeply on the left, flattens out around 7 and then falls - close to where respondents place the party. About a quarter of the respondents are to the right of 7. Why does that matter?
+  Output: The curve rises steeply on the left, flattens out around 7 and then falls - close to where respondents place the party. About a quarter of the respondents are to the right of 7. Why does that matter?
   CorrectAnswer: A quadratic always turns round somewhere, so the fall is only a finding if there are enough cases beyond the bend.
   AnswerChoices: A quadratic always turns round somewhere, so the fall is only a finding if there are enough cases beyond the bend.; The bend has to be in the middle of the scale.; Without them the model could not be fitted.
   AnswerTests: omnitest(correctVal='A quadratic always turns round somewhere, so the fall is only a finding if there are enough cases beyond the bend.')
