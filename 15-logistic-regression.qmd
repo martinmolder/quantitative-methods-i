@@ -204,17 +204,7 @@ accuracy
 
 `fitted()` gives the predicted probability for every case the model was fitted on, and `diag()` takes the diagonal of the table — the cases the model got right. `r fmt(100 * accuracy, 1)`% correct sounds excellent.
 
-Now compare it with the laziest possible model: predict that **nobody** voted SD.
-
-```{r}
-max(table(actual)) / length(actual)
-```
-
-`r fmt(100 * max(table(glm(vote_sd ~ trust + lr_self + sex + educ, data = swe, family = "binomial")$model$vote_sd)) / length(glm(vote_sd ~ trust + lr_self + sex + educ, data = swe, family = "binomial")$model$vote_sd), 1)`% correct, from a model with no variables in it at all.
-
-Our model, with four highly significant predictors and a respectable pseudo R-squared, beats guessing by about **one and a half percentage points**.
-
-The reason is in the table:
+But "correct" adds up two different things. The diagonal holds the **true negatives**, non-SD voters predicted as not SD, `r format(confusion[1, 1], big.mark = ",")` of them, and the **true positives**, SD voters predicted as SD, only `r confusion[2, 2]`. Almost all of the correct predictions are of the first kind, and accuracy cannot tell the two apart. So look at each group separately:
 
 ```{r}
 sensitivity <- confusion[2, 2] / sum(confusion[, 2])
@@ -227,7 +217,7 @@ round(c(sensitivity = sensitivity, specificity = specificity), 3)
 
 The model is excellent at saying no and poor at saying yes. That is what happens when an outcome is rare — a threshold of 0.5 is rarely crossed, so almost everyone gets predicted into the larger category, and accuracy is high because the larger category is large.
 
-> **Never report accuracy without the baseline.** With an outcome that occurs 15% of the time, any model that reports less than 85% accuracy is doing worse than saying nothing. Report sensitivity and specificity too, and say what threshold you used — 0.5 is a convention, not a law, and lowering it trades specificity for sensitivity.
+> **Look at sensitivity and specificity together.** Either one alone can be made perfect: predict SD for everybody and sensitivity is 100%, predict it for nobody and specificity is 100%, and both models are useless. The threshold of 0.5 is a convention, not a law. Lowering it catches more SD voters, so sensitivity rises, at the price of wrongly flagging more of the others, so specificity falls. A model classifies well only if it does well on both, and a report should give both, with the threshold.
 
 ## And that is the course
 
@@ -247,8 +237,8 @@ Report odds ratios with intervals, and give predicted probabilities for the vari
 - **Reporting raw coefficients** without saying they are log odds, or leaving them uninterpreted.
 - **Calling an odds ratio a probability ratio.** Still the commonest error in this whole area.
 - **Reporting pseudo R² as though it were R².** Say which one it is; the conventions are different.
-- **Reporting classification accuracy without the baseline.**
-- **Ignoring sensitivity when the outcome is rare.** A model that never predicts the event can still be 85% accurate.
+- **Reporting classification accuracy alone.** It adds true positives and true negatives together and hides which one the model gets right.
+- **Reporting sensitivity or specificity alone.** Either can be made perfect by predicting the same thing for everybody. Only the two together say how well the model separates the groups.
 - **Forgetting that the effect of a predictor depends on where you are on the curve.** There is no single "effect on probability".
 - **Using a linear probability model without saying why**, or without checking how many predictions fall outside 0 and 1.
 :::

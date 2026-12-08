@@ -141,21 +141,11 @@
   AnswerTests: any_of_exprs('sum(diag(confusion)) / sum(confusion)', 'sum(diag(confusion))/sum(confusion)')
   Hint: Type sum(diag(confusion)) / sum(confusion). diag() takes the diagonal.
 
-- Class: cmd_question
-  Output: 87 per cent correct sounds excellent. Now compare with the laziest possible model - predict that nobody voted SD. Type max(table(model$model$vote_sd)) / length(model$model$vote_sd).
-  CorrectAnswer: max(table(model$model$vote_sd)) / length(model$model$vote_sd)
-  AnswerTests: any_of_exprs('max(table(model$model$vote_sd)) / length(model$model$vote_sd)', 'max(table(model$model$vote_sd))/length(model$model$vote_sd)')
-  Hint: Type max(table(model$model$vote_sd)) / length(model$model$vote_sd).
-
-- Class: mult_question
-  Output: 85.6 per cent, from a model with no variables in it at all. What does that tell you about the 87 per cent?
-  CorrectAnswer: The model beats guessing by about one and a half points, so accuracy alone was hiding how little it adds.
-  AnswerChoices: The model beats guessing by about one and a half points, so accuracy alone was hiding how little it adds.; The model is broken and should be refitted.; Accuracy is the wrong measure and should never be reported.
-  AnswerTests: omnitest(correctVal='The model beats guessing by about one and a half points, so accuracy alone was hiding how little it adds.')
-  Hint: Compare 87.0 with 85.6. How much did four highly significant predictors actually buy?
+- Class: text
+  Output: 87 per cent correct sounds excellent. But correct adds up two different things - non-SD voters predicted as not SD, the true negatives, and SD voters predicted as SD, the true positives. Look at the table - almost all of the correct predictions are true negatives. Accuracy cannot tell the two apart, so look at each group separately.
 
 - Class: cmd_question
-  Output: The reason is in the table. Work out sensitivity - the share of actual SD voters the model catches. Type confusion[2, 2] / sum(confusion[, 2]).
+  Output: Work out sensitivity - the share of actual SD voters the model catches. Type confusion[2, 2] / sum(confusion[, 2]).
   CorrectAnswer: confusion[2, 2] / sum(confusion[, 2])
   AnswerTests: any_of_exprs('confusion[2, 2] / sum(confusion[, 2])', 'confusion[2,2]/sum(confusion[,2])')
   Hint: Type confusion[2, 2] / sum(confusion[, 2]).
@@ -166,8 +156,15 @@
   AnswerTests: any_of_exprs('confusion[1, 1] / sum(confusion[, 1])', 'confusion[1,1]/sum(confusion[,1])')
   Hint: Type confusion[1, 1] / sum(confusion[, 1]).
 
+- Class: mult_question
+  Output: 31 per cent sensitivity against 96 per cent specificity. Why must the two be read together?
+  CorrectAnswer: Either one can be made perfect by predicting the same thing for everybody, so only together do they show how well the model separates the groups.
+  AnswerChoices: Either one can be made perfect by predicting the same thing for everybody, so only together do they show how well the model separates the groups.; Their average is the accuracy.; Sensitivity is always lower than specificity.
+  AnswerTests: omnitest(correctVal='Either one can be made perfect by predicting the same thing for everybody, so only together do they show how well the model separates the groups.')
+  Hint: What would sensitivity be if the model predicted SD for everybody? And specificity?
+
 - Class: text
-  Output: 31 per cent sensitivity against 96 per cent specificity. The model is excellent at saying no and poor at saying yes - which is what happens when an outcome is rare. Never report accuracy without the baseline, and always report sensitivity too.
+  Output: The model is excellent at saying no and poor at saying yes - which is what happens when an outcome is rare. The threshold of 0.5 is a convention. Lowering it would catch more SD voters, but wrongly flag more of the others - sensitivity rises and specificity falls. Report both, and the threshold.
 
 - Class: text
   Output: And that is the course. The outcome was bounded, so a straight line was the wrong shape - session 5. The fix was to change the scale until it was unbounded, fit there, and convert back. Reading it meant getting to units a person can hold - session 12. Judging it meant knowing what the number would be if the model were useless - session 6. None of that is specific to logistic regression. It is what you do with any model.

@@ -581,21 +581,12 @@ Figure&nbsp;15.1
 </div>
 </div>
 <p><code>fitted()</code> gives the predicted probability for every case the model was fitted on, and <code>diag()</code> takes the diagonal of the table — the cases the model got right. 87.0% correct sounds excellent.</p>
-<p>Now compare it with the laziest possible model: predict that <strong>nobody</strong> voted SD.</p>
+<p>But “correct” adds up two different things. The diagonal holds the <strong>true negatives</strong>, non-SD voters predicted as not SD, 1,587 of them, and the <strong>true positives</strong>, SD voters predicted as SD, only 85. Almost all of the correct predictions are of the first kind, and accuracy cannot tell the two apart. So look at each group separately:</p>
 <div class="cell">
-<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb26"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb26-1"><a href="#cb26-1" aria-hidden="true" tabindex="-1"></a><span class="fu">max</span>(<span class="fu">table</span>(actual)) <span class="sc">/</span> <span class="fu">length</span>(actual)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
-<div class="cell-output cell-output-stdout">
-<pre><code>## [1] 0.8563996</code></pre>
-</div>
-</div>
-<p>85.6% correct, from a model with no variables in it at all.</p>
-<p>Our model, with four highly significant predictors and a respectable pseudo R-squared, beats guessing by about <strong>one and a half percentage points</strong>.</p>
-<p>The reason is in the table:</p>
-<div class="cell">
-<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb28"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb28-1"><a href="#cb28-1" aria-hidden="true" tabindex="-1"></a>sensitivity <span class="ot">&lt;-</span> confusion[<span class="dv">2</span>, <span class="dv">2</span>] <span class="sc">/</span> <span class="fu">sum</span>(confusion[, <span class="dv">2</span>])</span>
-<span id="cb28-2"><a href="#cb28-2" aria-hidden="true" tabindex="-1"></a>specificity <span class="ot">&lt;-</span> confusion[<span class="dv">1</span>, <span class="dv">1</span>] <span class="sc">/</span> <span class="fu">sum</span>(confusion[, <span class="dv">1</span>])</span>
-<span id="cb28-3"><a href="#cb28-3" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb28-4"><a href="#cb28-4" aria-hidden="true" tabindex="-1"></a><span class="fu">round</span>(<span class="fu">c</span>(<span class="at">sensitivity =</span> sensitivity, <span class="at">specificity =</span> specificity), <span class="dv">3</span>)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb26"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb26-1"><a href="#cb26-1" aria-hidden="true" tabindex="-1"></a>sensitivity <span class="ot">&lt;-</span> confusion[<span class="dv">2</span>, <span class="dv">2</span>] <span class="sc">/</span> <span class="fu">sum</span>(confusion[, <span class="dv">2</span>])</span>
+<span id="cb26-2"><a href="#cb26-2" aria-hidden="true" tabindex="-1"></a>specificity <span class="ot">&lt;-</span> confusion[<span class="dv">1</span>, <span class="dv">1</span>] <span class="sc">/</span> <span class="fu">sum</span>(confusion[, <span class="dv">1</span>])</span>
+<span id="cb26-3"><a href="#cb26-3" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb26-4"><a href="#cb26-4" aria-hidden="true" tabindex="-1"></a><span class="fu">round</span>(<span class="fu">c</span>(<span class="at">sensitivity =</span> sensitivity, <span class="at">specificity =</span> specificity), <span class="dv">3</span>)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 <div class="cell-output cell-output-stdout">
 <pre><code>## sensitivity specificity 
 ##       0.308       0.964</code></pre>
@@ -604,7 +595,7 @@ Figure&nbsp;15.1
 <p><strong>Sensitivity</strong> is the share of actual SD voters the model catches: 30.8%. <strong>Specificity</strong> is the share of non-SD voters it correctly leaves alone: 96.4%.</p>
 <p>The model is excellent at saying no and poor at saying yes. That is what happens when an outcome is rare — a threshold of 0.5 is rarely crossed, so almost everyone gets predicted into the larger category, and accuracy is high because the larger category is large.</p>
 <blockquote class="blockquote">
-<p><strong>Never report accuracy without the baseline.</strong> With an outcome that occurs 15% of the time, any model that reports less than 85% accuracy is doing worse than saying nothing. Report sensitivity and specificity too, and say what threshold you used — 0.5 is a convention, not a law, and lowering it trades specificity for sensitivity.</p>
+<p><strong>Look at sensitivity and specificity together.</strong> Either one alone can be made perfect: predict SD for everybody and sensitivity is 100%, predict it for nobody and specificity is 100%, and both models are useless. The threshold of 0.5 is a convention, not a law. Lowering it catches more SD voters, so sensitivity rises, at the price of wrongly flagging more of the others, so specificity falls. A model classifies well only if it does well on both, and a report should give both, with the threshold.</p>
 </blockquote>
 </section>
 </section>
@@ -623,8 +614,8 @@ Figure&nbsp;15.1
 <li><strong>Reporting raw coefficients</strong> without saying they are log odds, or leaving them uninterpreted.</li>
 <li><strong>Calling an odds ratio a probability ratio.</strong> Still the commonest error in this whole area.</li>
 <li><strong>Reporting pseudo R² as though it were R².</strong> Say which one it is; the conventions are different.</li>
-<li><strong>Reporting classification accuracy without the baseline.</strong></li>
-<li><strong>Ignoring sensitivity when the outcome is rare.</strong> A model that never predicts the event can still be 85% accurate.</li>
+<li><strong>Reporting classification accuracy alone.</strong> It adds true positives and true negatives together and hides which one the model gets right.</li>
+<li><strong>Reporting sensitivity or specificity alone.</strong> Either can be made perfect by predicting the same thing for everybody. Only the two together say how well the model separates the groups.</li>
 <li><strong>Forgetting that the effect of a predictor depends on where you are on the curve.</strong> There is no single “effect on probability”.</li>
 <li><strong>Using a linear probability model without saying why</strong>, or without checking how many predictions fall outside 0 and 1.</li>
 </ul>
