@@ -3,3 +3,4 @@ ggplot2
 psych
 ggeffects
 pscl
+modelsummary

@@ -167,4 +167,29 @@
   Output: The model is excellent at saying no and poor at saying yes - which is what happens when an outcome is rare. The threshold of 0.5 is a convention. Lowering it would catch more SD voters, but wrongly flag more of the others - sensitivity rises and specificity falls. Report both, and the threshold.
 
 - Class: text
+  Output: Last, the table a paper would print, built the same way as in session 12. The row labels are ready for you in labels - type labels to see them if you like.
+
+- Class: cmd_question
+  Output: There is no adjusted R-squared to keep, so the pseudo R-squared goes in by hand, as an extra row. add_rows takes a data frame - first the row label, then the value. Type mcfadden <- data.frame(term = "McFadden pseudo R2", model = round(pscl::pR2(model)["McFadden"], 3)).
+  CorrectAnswer: mcfadden <- data.frame(term = "McFadden pseudo R2", model = round(pscl::pR2(model)["McFadden"], 3))
+  AnswerTests: omnitest(correctExpr='mcfadden <- data.frame(term = "McFadden pseudo R2", model = round(pscl::pR2(model)["McFadden"], 3))')
+  Hint: Type mcfadden <- data.frame(term = "McFadden pseudo R2", model = round(pscl::pR2(model)["McFadden"], 3)).
+
+- Class: cmd_question
+  Output: Now the table. Type modelsummary(list("Voted SD" = model), coef_map = labels, gof_map = "nobs", add_rows = mcfadden, stars = c("*" = 0.05, "**" = 0.01, "***" = 0.001)).
+  CorrectAnswer: modelsummary(list("Voted SD" = model), coef_map = labels, gof_map = "nobs", add_rows = mcfadden, stars = c("*" = 0.05, "**" = 0.01, "***" = 0.001))
+  AnswerTests: omnitest(correctExpr='modelsummary(list("Voted SD" = model), coef_map = labels, gof_map = "nobs", add_rows = mcfadden, stars = c("*" = 0.05, "**" = 0.01, "***" = 0.001))')
+  Hint: Type modelsummary(list("Voted SD" = model), coef_map = labels, gof_map = "nobs", add_rows = mcfadden, stars = c("*" = 0.05, "**" = 0.01, "***" = 0.001)).
+
+- Class: mult_question
+  Output: The coefficients in this table are log odds. What can a reader take from them directly?
+  CorrectAnswer: The direction and the significance - the sizes need odds ratios or predicted probabilities.
+  AnswerChoices: The direction and the significance - the sizes need odds ratios or predicted probabilities.; The change in the probability of voting SD for each one-unit change.; How many times the odds change for each one-unit change.
+  AnswerTests: omnitest(correctVal='The direction and the significance - the sizes need odds ratios or predicted probabilities.')
+  Hint: Log odds are not probabilities, and they only become odds ratios once you exponentiate them.
+
+- Class: text
+  Output: Some tables give odds ratios instead. Either is fine, as long as the table says which.
+
+- Class: text
   Output: And that is the course. The outcome was bounded, so a straight line was the wrong shape - session 5. The fix was to change the scale until it was unbounded, fit there, and convert back. Reading it meant getting to units a person can hold - session 12. Judging it meant knowing what the number would be if the model were useless - session 6. None of that is specific to logistic regression. It is what you do with any model.

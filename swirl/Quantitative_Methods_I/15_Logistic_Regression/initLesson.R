@@ -32,3 +32,12 @@ swe$sex <- factor(
   levels = c(0, 1),
   labels = c("Men", "Women")
 )
+
+# Row labels for the regression table, as typed in session 12.
+labels <- c(
+  "(Intercept)" = "Intercept",
+  "trust" = "Trust in institutions",
+  "lr_self" = "Left-right (0-10)",
+  "sexWomen" = "Women (vs men)",
+  "educ" = "Education (ISCED level)"
+)

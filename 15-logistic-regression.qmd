@@ -17,6 +17,7 @@ library(ggplot2)
 library(dplyr)
 library(psych)
 library(ggeffects)
+library(modelsummary)
 
 swe <- readRDS("data/swe.rds")
 
@@ -218,6 +219,37 @@ round(c(sensitivity = sensitivity, specificity = specificity), 3)
 The model is excellent at saying no and poor at saying yes. That is what happens when an outcome is rare — a threshold of 0.5 is rarely crossed, so almost everyone gets predicted into the larger category, and accuracy is high because the larger category is large.
 
 > **Look at sensitivity and specificity together.** Either one alone can be made perfect: predict SD for everybody and sensitivity is 100%, predict it for nobody and specificity is 100%, and both models are useless. The threshold of 0.5 is a convention, not a law. Lowering it catches more SD voters, so sensitivity rises, at the price of wrongly flagging more of the others, so specificity falls. A model classifies well only if it does well on both, and a report should give both, with the threshold.
+
+## The regression table
+
+A paper reports the model as a table, built the same way as in session 12.
+
+```{r}
+labels <- c(
+  "(Intercept)" = "Intercept",
+  "trust" = "Trust in institutions",
+  "lr_self" = "Left-right (0-10)",
+  "sexWomen" = "Women (vs men)",
+  "educ" = "Education (ISCED level)"
+)
+
+mcfadden <- data.frame(
+  term = "McFadden pseudo R2",
+  model = round(pscl::pR2(model)["McFadden"], 3)
+)
+
+modelsummary(
+  list("Voted SD" = model),
+  coef_map = labels,
+  gof_map = "nobs",
+  add_rows = mcfadden,
+  stars = c("*" = 0.05, "**" = 0.01, "***" = 0.001)
+)
+```
+
+`coef_map`, `gof_map` and `stars` do what they did in session 12. The difference is the bottom panel. There is no adjusted R-squared to keep, so `gof_map` keeps only the number of respondents, and the pseudo R-squared is added by hand. `add_rows` takes a data frame with one row per extra line: the first column is the row label, and the next has the value for each model in turn.
+
+The coefficients are **log odds**, with their standard errors underneath. Read the signs and the stars, not the sizes. Some tables give odds ratios instead; either is fine, as long as the table says which.
 
 ## And that is the course
 
