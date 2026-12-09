@@ -170,16 +170,10 @@
   Output: Last, the table a paper would print, built the same way as in session 12. The row labels are ready for you in labels - type labels to see them if you like.
 
 - Class: cmd_question
-  Output: There is no adjusted R-squared to keep, so the pseudo R-squared goes in by hand, as an extra row. add_rows takes a data frame - first the row label, then the value. Type mcfadden <- data.frame(term = "McFadden pseudo R2", model = round(pscl::pR2(model)["McFadden"], 3)).
-  CorrectAnswer: mcfadden <- data.frame(term = "McFadden pseudo R2", model = round(pscl::pR2(model)["McFadden"], 3))
-  AnswerTests: omnitest(correctExpr='mcfadden <- data.frame(term = "McFadden pseudo R2", model = round(pscl::pR2(model)["McFadden"], 3))')
-  Hint: Type mcfadden <- data.frame(term = "McFadden pseudo R2", model = round(pscl::pR2(model)["McFadden"], 3)).
-
-- Class: cmd_question
-  Output: Now the table. Type modelsummary(list("Voted SD" = model), coef_map = labels, gof_map = "nobs", add_rows = mcfadden, stars = c("*" = 0.05, "**" = 0.01, "***" = 0.001)).
-  CorrectAnswer: modelsummary(list("Voted SD" = model), coef_map = labels, gof_map = "nobs", add_rows = mcfadden, stars = c("*" = 0.05, "**" = 0.01, "***" = 0.001))
-  AnswerTests: omnitest(correctExpr='modelsummary(list("Voted SD" = model), coef_map = labels, gof_map = "nobs", add_rows = mcfadden, stars = c("*" = 0.05, "**" = 0.01, "***" = 0.001))')
-  Hint: Type modelsummary(list("Voted SD" = model), coef_map = labels, gof_map = "nobs", add_rows = mcfadden, stars = c("*" = 0.05, "**" = 0.01, "***" = 0.001)).
+  Output: A logistic model has no adjusted R-squared, so the bottom panel keeps only the number of respondents. Type modelsummary(list("Voted SD" = model), coef_map = labels, gof_map = "nobs", stars = c("*" = 0.05, "**" = 0.01, "***" = 0.001)).
+  CorrectAnswer: modelsummary(list("Voted SD" = model), coef_map = labels, gof_map = "nobs", stars = c("*" = 0.05, "**" = 0.01, "***" = 0.001))
+  AnswerTests: omnitest(correctExpr='modelsummary(list("Voted SD" = model), coef_map = labels, gof_map = "nobs", stars = c("*" = 0.05, "**" = 0.01, "***" = 0.001))')
+  Hint: Type modelsummary(list("Voted SD" = model), coef_map = labels, gof_map = "nobs", stars = c("*" = 0.05, "**" = 0.01, "***" = 0.001)).
 
 - Class: mult_question
   Output: The coefficients in this table are log odds. What can a reader take from them directly?
